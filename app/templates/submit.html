@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Give Thanks — Share What You're Thankful For{% endblock %}
+
+{% block content %}
+<main>
+  <section id="form-card" class="card">
+    <h1 class="hero-title">What are you most thankful for?</h1>
+    <p class="subtitle">
+      Share something personal and specific! Later we'll read every note aloud and guess who wrote each one.
+    </p>
+
+    <div id="submit-alert" class="alert hidden" role="alert"></div>
+
+    <form id="thanks-form" novalidate>
+      <div class="field-group">
+        <label class="field-label" for="guest-name">Your Name</label>
+        <input
+          id="guest-name"
+          name="name"
+          type="text"
+          maxlength="60"
+          autocomplete="name"
+          placeholder="e.g. Aunt Clara, Sam, Maya"
+          required
+        />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="guest-answer">What are you most thankful for?</label>
+        <textarea
+          id="guest-answer"
+          name="answer"
+          maxlength="400"
+          placeholder="Write something specific to you..."
+          required
+        ></textarea>
+        <div class="char-hint">
+          <span>Keep it fun — everyone will try to guess it's yours!</span>
+          <span id="char-count">0 / 400</span>
+        </div>
+      </div>
+
+      <button id="submit-btn" type="submit" class="btn btn-primary btn-block">
+        Submit My Answer
+      </button>
+    </form>
+  </section>
+
+  <section id="done-card" class="card center hidden">
+    <div style="font-size: 2.6rem; margin-bottom: 8px;" aria-hidden="true">&#x1F342;</div>
+    <h1 class="hero-title">Thank you, <span id="submitted-name"></span>!</h1>
+    <p class="subtitle">
+      Your note is safely tucked away for the guessing game.
+    </p>
+    <div class="controls-row" style="justify-content: center;">
+      <a class="btn btn-primary" href="/play">Join the Guessing Game</a>
+      <button id="submit-another-btn" type="button" class="btn btn-secondary">
+        Submit for Another Person
+      </button>
+    </div>
+  </section>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/submit.js"></script>
+{% endblock %}

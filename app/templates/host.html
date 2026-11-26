@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Host Controls — Give Thanks{% endblock %}
+{% block shell_class %}wide{% endblock %}
+
+{% block content %}
+<main>
+  <!-- PIN Gate -->
+  <section id="pin-card" class="card" style="max-width: 440px; margin: 28px auto;">
+    <h1 class="hero-title">Host Sign-In</h1>
+    <p class="subtitle">Enter the Host PIN to manage submissions and run the game.</p>
+    <div id="pin-alert" class="alert alert-error hidden" role="alert"></div>
+    <form id="pin-form">
+      <div class="field-group">
+        <label class="field-label" for="host-pin-input">Host PIN</label>
+        <input id="host-pin-input" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Enter PIN" required />
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Unlock Host Panel</button>
+    </form>
+  </section>
+
+  <!-- Host Dashboard -->
+  <section id="host-dashboard" class="hidden">
+    <div id="host-alert" class="alert hidden" role="alert"></div>
+
+    <div class="grid-2">
+      <!-- Game Controls Card -->
+      <div class="card">
+        <div class="topbar" style="margin-bottom: 10px;">
+          <h2 style="margin: 0;">Game Controls</h2>
+          <span id="host-phase-badge" class="badge badge-gold">LOBBY</span>
+        </div>
+
+        <p id="host-status-line" class="subtitle" style="margin-bottom: 14px;"></p>
+
+        <div id="host-round-preview" class="quote-box hidden" style="padding: 16px; margin: 10px 0 16px;">
+          <div id="host-round-label" class="quote-label"></div>
+          <p id="host-round-answer" class="quote-text" style="font-size: 1.25rem;"></p>
+          <div id="host-round-author" class="mt-2 muted" style="font-weight: 700;"></div>
+        </div>
+
+        <div class="controls-row">
+          <button id="btn-start" type="button" class="btn btn-primary">Start Game</button>
+          <button id="btn-reveal" type="button" class="btn btn-sage hidden">Reveal Answer Now</button>
+          <button id="btn-next" type="button" class="btn btn-primary hidden">Next Round</button>
+          <a class="btn btn-secondary" href="/display" target="_blank" rel="noopener">Open TV View</a>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid var(--border); margin: 18px 0;" />
+
+        <div class="controls-row">
+          <button id="btn-reset-game" type="button" class="btn btn-secondary btn-sm">
+            Reset to Lobby (Keep Answers)
+          </button>
+          <button id="btn-clear-all" type="button" class="btn btn-danger btn-sm">
+            Clear All Answers &amp; Reset
+          </button>
+          <button id="btn-logout" type="button" class="btn btn-secondary btn-sm">
+            Lock Host Panel
+          </button>
+        </div>
+      </div>
+
+      <!-- QR Codes & Links -->
+      <div class="card">
+        <h2 style="margin: 0 0 12px;">Share With Guests</h2>
+        <div class="grid-2">
+          <div class="qr-card">
+            <strong>1. Submit Answer</strong>
+            <div class="qr-box">
+              <img src="/api/qr?target=submit" alt="QR code to submit thankful answer" />
+            </div>
+            <div id="share-submit-url" class="url-pill"></div>
+          </div>
+          <div class="qr-card">
+            <strong>2. Join Game</strong>
+            <div class="qr-box">
+              <img src="/api/qr?target=play" alt="QR code to join guessing game" />
+            </div>
+            <div id="share-play-url" class="url-pill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Submissions Manager -->
+      <div class="card">
+        <div class="topbar" style="margin-bottom: 10px;">
+          <h2 style="margin: 0;">Submissions (<span id="host-sub-count">0</span>)</h2>
+          <button id="btn-toggle-answers" type="button" class="btn btn-secondary btn-sm">
+            Show Answers
+          </button>
+        </div>
+        <p class="muted" style="font-size: 0.88rem; margin-top: 0;">
+          Answers are hidden by default so the host can play too! You can remove duplicate or typo entries while in the lobby.
+        </p>
+        <div id="host-submissions-list"></div>
+      </div>
+
+      <!-- Live Leaderboard & Connected Players -->
+      <div class="card">
+        <h2 style="margin: 0 0 12px;">Players &amp; Standings</h2>
+        <div class="field-group">
+          <strong style="font-size: 0.9rem;">Connected on /play:</strong>
+          <div id="host-connected-chips" class="player-chips mt-2"></div>
+        </div>
+        <ul id="host-leaderboard" class="leaderboard-list"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/host.js"></script>
+{% endblock %}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Give Thanks{% endblock %}</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="page-shell {% block shell_class %}{% endblock %}">
+    {% block topbar %}
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-icon" aria-hidden="true">&#x1F983;</span>
+        <span>Give Thanks</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation">
+        <a class="nav-pill {% if request.url.path == '/' %}active{% endif %}" href="/">Submit</a>
+        <a class="nav-pill {% if request.url.path == '/play' %}active{% endif %}" href="/play">Play</a>
+        <a class="nav-pill {% if request.url.path == '/display' %}active{% endif %}" href="/display">TV View</a>
+        <a class="nav-pill {% if request.url.path == '/host' %}active{% endif %}" href="/host">Host</a>
+      </nav>
+    </header>
+    {% endblock %}
+
+    {% block content %}{% endblock %}
+  </div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

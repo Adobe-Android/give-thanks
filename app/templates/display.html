@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}TV Display — Give Thanks{% endblock %}
+{% block shell_class %}tv{% endblock %}
+
+{% block topbar %}
+<header class="topbar">
+  <div class="brand" style="font-size: 1.5rem;">
+    <span class="brand-icon" aria-hidden="true">&#x1F983;</span>
+    <span>Give Thanks</span>
+  </div>
+  <div class="nav-links">
+    <span id="tv-phase-badge" class="badge badge-gold">LOBBY</span>
+    <span id="tv-conn-badge" class="badge">
+      <span id="tv-conn-dot" class="status-dot offline"></span>
+      <span id="tv-conn-text">Connecting...</span>
+    </span>
+  </div>
+</header>
+{% endblock %}
+
+{% block content %}
+<main>
+  <!-- TV Lobby -->
+  <section id="tv-lobby" class="hidden">
+    <div class="grid-2">
+      <div class="card center">
+        <h2 style="margin: 0 0 4px;">1. Share What You're Thankful For</h2>
+        <p class="muted" style="margin: 0;">Scan with your phone camera</p>
+        <div class="qr-box">
+          <img src="/api/qr?target=submit" alt="QR code for submission form" />
+        </div>
+        <div id="tv-submit-url" class="url-pill"></div>
+      </div>
+      <div class="card center">
+        <h2 style="margin: 0 0 4px;">2. Join the Guessing Game</h2>
+        <p class="muted" style="margin: 0;">Open once you've submitted</p>
+        <div class="qr-box">
+          <img src="/api/qr?target=play" alt="QR code for game mode" />
+        </div>
+        <div id="tv-play-url" class="url-pill"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin: 0 0 12px;">Guests Ready (<span id="tv-lobby-count">0</span>)</h2>
+      <div id="tv-lobby-players" class="player-chips"></div>
+    </div>
+  </section>
+
+  <!-- TV Voting -->
+  <section id="tv-voting" class="hidden">
+    <div class="card">
+      <div class="topbar" style="margin-bottom: 8px;">
+        <span id="tv-voting-round" class="badge badge-gold" style="font-size: 1rem;">Round 1</span>
+        <span id="tv-voting-count" class="badge badge-live" style="font-size: 1rem;">0 / 0 voted</span>
+      </div>
+      <div class="quote-box" style="padding: 40px 32px;">
+        <div class="quote-label" style="font-size: 0.95rem;">I'm most thankful for...</div>
+        <p id="tv-voting-answer" class="quote-text"></p>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track" style="height: 14px;">
+          <div id="tv-voting-bar" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+      <h3 style="margin: 18px 0 10px;">Voting Status</h3>
+      <div id="tv-voting-players" class="player-chips"></div>
+    </div>
+  </section>
+
+  <!-- TV Reveal -->
+  <section id="tv-reveal" class="hidden">
+    <div class="grid-2">
+      <div class="card">
+        <span id="tv-reveal-round" class="badge badge-gold" style="font-size: 1rem;">Round 1 Reveal</span>
+        <div class="quote-box" style="margin-top: 14px;">
+          <div class="quote-label">I'm most thankful for...</div>
+          <p id="tv-reveal-answer" class="quote-text" style="font-size: clamp(1.5rem, 2.8vw, 2.2rem);"></p>
+        </div>
+        <div class="reveal-banner">
+          <div class="label">Written by</div>
+          <div id="tv-reveal-author" class="author"></div>
+        </div>
+        <div id="tv-reveal-guesses"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin: 0 0 14px;">Leaderboard</h2>
+        <ul id="tv-reveal-leaderboard" class="leaderboard-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TV Finished -->
+  <section id="tv-finished" class="hidden">
+    <div class="card center">
+      <div style="font-size: 3.5rem;" aria-hidden="true">&#x1F3C6;</div>
+      <h1 class="hero-title" style="font-size: 2.6rem;">Happy Thanksgiving!</h1>
+      <p id="tv-winner-callout" class="subtitle" style="font-size: 1.25rem; font-weight: 700; color: var(--primary);"></p>
+      <ul id="tv-final-leaderboard" class="leaderboard-list" style="max-width: 680px; margin: 0 auto; text-align: left;"></ul>
+      <p class="muted mt-3" style="font-size: 0.9rem;">Tie-breaker: most guests fooled by your thankful note ("Best Disguise").</p>
+    </div>
+  </section>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/display.js"></script>
+{% endblock %}

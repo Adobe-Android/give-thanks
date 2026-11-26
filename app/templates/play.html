@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}Play — Give Thanks{% endblock %}
+
+{% block content %}
+<main>
+  <div class="topbar" style="margin-bottom: 12px;">
+    <div id="player-bar" class="controls-row hidden" style="align-items: center; gap: 8px;">
+      <span id="player-pill" class="badge"></span>
+      <button id="top-switch-player-btn" type="button" class="btn btn-secondary btn-sm" style="padding: 4px 10px; font-size: 0.8rem;">
+        Switch Player
+      </button>
+    </div>
+    <span id="conn-badge" class="badge">
+      <span id="conn-dot" class="status-dot offline"></span>
+      <span id="conn-text">Connecting...</span>
+    </span>
+  </div>
+
+  <div id="play-alert" class="alert hidden" role="alert"></div>
+
+  <!-- Step 1: Identify as one of the submitters -->
+  <section id="pick-player-section" class="card hidden">
+    <h1 class="hero-title">Who are you?</h1>
+    <p class="subtitle">
+      Tap your name to join the guessing game. Haven't submitted yet?
+      <a href="/" style="color: var(--primary); font-weight: 700;">Add your answer first</a>.
+    </p>
+    <div id="pick-player-grid" class="choices-grid"></div>
+    <p id="no-players-msg" class="muted hidden">
+      No answers have been submitted yet. Waiting for guests to submit!
+    </p>
+  </section>
+
+  <!-- Lobby -->
+  <section id="lobby-section" class="card hidden">
+    <span class="badge badge-gold">Waiting for Host</span>
+    <h1 class="hero-title mt-2">Get Ready to Guess!</h1>
+    <p class="subtitle">
+      The game will start as soon as everyone's answers are in.
+    </p>
+    <div class="field-group">
+      <strong>Guests in the bowl (<span id="lobby-count">0</span>)</strong>
+      <div id="lobby-players" class="player-chips mt-2"></div>
+    </div>
+    <button id="switch-player-btn" type="button" class="btn btn-secondary btn-sm">
+      Not you? Switch name
+    </button>
+  </section>
+
+  <!-- Voting -->
+  <section id="voting-section" class="card hidden">
+    <div class="topbar" style="margin-bottom: 6px;">
+      <span id="voting-round-badge" class="badge badge-gold">Round 1</span>
+      <span id="voting-status-badge" class="badge">Pick who wrote this</span>
+    </div>
+
+    <div class="quote-box">
+      <div class="quote-label">I'm most thankful for...</div>
+      <p id="voting-answer" class="quote-text"></p>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-track">
+        <div id="voting-progress-bar" class="progress-fill" style="width: 0%;"></div>
+      </div>
+      <div class="progress-meta">
+        <span id="voting-progress-text">0 of 0 voted</span>
+        <span id="voting-lock-hint"></span>
+      </div>
+    </div>
+
+    <p class="muted" style="font-size: 0.88rem; margin-bottom: 12px;">
+      Everyone votes on every round (even if it's yours!) so nobody gives it away.
+    </p>
+
+    <div id="vote-choices" class="choices-grid"></div>
+  </section>
+
+  <!-- Reveal -->
+  <section id="reveal-section" class="hidden">
+    <div class="card">
+      <div class="topbar" style="margin-bottom: 8px;">
+        <span id="reveal-round-badge" class="badge badge-gold">Round 1 Reveal</span>
+        <span class="badge badge-live">Waiting for next reveal</span>
+      </div>
+
+      <div class="quote-box">
+        <div class="quote-label">I'm most thankful for...</div>
+        <p id="reveal-answer" class="quote-text"></p>
+      </div>
+
+      <div class="reveal-banner">
+        <div class="label">Written by</div>
+        <div id="reveal-author" class="author"></div>
+      </div>
+
+      <div id="personal-result" class="alert hidden"></div>
+
+      <h3 style="margin: 14px 0 8px;">Everyone's Guesses</h3>
+      <div id="reveal-guesses"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin: 0 0 12px;">Leaderboard</h3>
+      <ul id="reveal-leaderboard" class="leaderboard-list"></ul>
+    </div>
+  </section>
+
+  <!-- Finished -->
+  <section id="finished-section" class="hidden">
+    <div class="card center">
+      <div style="font-size: 2.6rem;" aria-hidden="true">&#x1F3C6;</div>
+      <h1 class="hero-title mt-2">Happy Thanksgiving!</h1>
+      <p id="final-winner-callout" class="subtitle" style="font-weight: 700; color: var(--primary);"></p>
+      <ul id="final-leaderboard" class="leaderboard-list" style="text-align: left;"></ul>
+      <p class="muted mt-3" style="font-size: 0.85rem;">Tie-breaker: most guests fooled by your thankful note ("Best Disguise").</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin: 0 0 12px;">All Thankful Notes</h3>
+      <div id="final-summary"></div>
+    </div>
+  </section>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/play.js"></script>
+{% endblock %}
